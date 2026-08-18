@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>老六科技终端 - 教辅一站式答案查询</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #0f1a2e 50%, #1a1a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* 高级背景效果 */
+        .background-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(18, 25, 50, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(18, 25, 50, 0.3) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.1;
+        }
+        
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: #00f2fe;
+            top: 10%;
+            left: 5%;
+            animation: float 15s ease-in-out infinite;
+        }
+        
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            background: #4facfe;
+            top: 60%;
+            right: 10%;
+            animation: float 18s ease-in-out infinite reverse;
+        }
+        
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            background: #6a11cb;
+            bottom: 10%;
+            left: 20%;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(79, 172, 254, 0.7);
+            border-radius: 50%;
+            animation: particleFloat 8s linear infinite;
+        }
+        
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+            opacity: 1;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 0 40px;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #00f2fe, #4facfe, #6a11cb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(79, 172, 254, 0.5);
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00f2fe, #4facfe, transparent);
+            border-radius: 50%;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(20, 25, 40, 0.7);
+            border: 1px solid rgba(79, 172, 254, 0.3);
+            border-radius: 50px;
+            color: #e0e0e0;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box input:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 15px rgba(79, 172, 254, 0.3);
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4facfe;
+            font-size: 1.2rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin: 40px 0 20px;
+            color: #4facfe;
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #0288d1, #4fc3f7);
+            border-radius: 3px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: rgba(15, 20, 35, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(79, 172, 254, 0.1), transparent);
+            transition: left 0.7s;
+        }
+        
+        .card:hover::before {
+            left: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(79, 172, 254, 0.6);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(79, 172, 254, 0.3);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            color: #4facfe;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #4facfe;
+            text-align: center;
+        }
+        
+        .card p {
+            color: #b0b0b0;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            color: #0a0a0a;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(79, 172, 254, 0.15);
+            color: #4facfe;
+            border: 1px solid rgba(79, 172, 254, 0.4);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.5);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(79, 172, 254, 0.25);
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.3);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-left {
+            text-align: left;
+        }
+        
+        .footer-right {
+            text-align: right;
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+        
+        a[href="假期/假期答案查询.html"]:hover {
+        transform:translateY(-3px);border-color:rgba(79,172,254,0.6);
+            box-shadow:0 8px 25px rgba(0,0,0,0.3),0 0 15px rgba(79,172,254,0.2);
+            background:rgba(20,25,40,0.8);
+        }
+
+        /* 下载通知样式 */
+        .download-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(20, 25, 40, 0.95);
+            color: #e0e0e0;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(79, 172, 254, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+            max-width: 350px;
+        }
+        
+        .download-notification.show {
+            transform: translateX(0);
+        }
+        
+        .download-notification.starting {
+            border-left: 4px solid #FFA500;
+        }
+        
+        .download-notification.success {
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .download-notification.error {
+            border-left: 4px solid #f44336;
+        }
+        
+        .download-notification .icon {
+            font-size: 1.5rem;
+        }
+        
+        .download-notification.starting .icon {
+            color: #FFA500;
+        }
+        
+        .download-notification.success .icon {
+            color: #4CAF50;
+        }
+        
+        .download-notification.error .icon {
+            color: #f44336;
+        }
+        
+        .download-notification .content {
+            flex: 1;
+        }
+        
+        .download-notification .title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .download-notification .message {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+        }
+        
+        .download-notification .progress {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .download-notification .progress-bar {
+            height: 100%;
+            background: #4facfe;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .download-notification .close {
+            background: none;
+            border: none;
+            color: #a0a0a0;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        
+        .download-notification .close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+        
+        /* 密码模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: rgba(20, 25, 40, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(79, 172, 254, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: #4facfe;
+            font-weight: 600;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: #a0a0a0;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .modal-close:hover {
+            color: #e0e0e0;
+        }
+        
+        .modal-body {
+            margin-bottom: 25px;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(30, 35, 50, 0.7);
+            border: 1px solid rgba(79, 172, 254, 0.3);
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .password-input:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 10px rgba(79, 172, 254, 0.3);
+        }
+        
+        .password-hint {
+            font-size: 0.85rem;
+            color: #a0a0a0;
+            margin-top: 8px;
+            display: none;
+        }
+        
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .btn-modal {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-modal-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+        
+        .btn-modal-confirm {
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            color: #0a0a0a;
+        }
+        
+        .btn-modal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 2.8rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .download-notification {
+                max-width: calc(100% - 40px);
+            }
+            
+            footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .footer-left, .footer-right {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 高级背景效果 -->
+    <div class="background-effects">
+        <div class="grid-bg"></div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="particles" id="particles-container"></div>
+    </div>
+    
+    <div class="container" id="main-container">
+        <header>
+            <marquee>欢迎您使用老六科技终端产品！</marquee>
+            <h1 class="logo">老六科技终端</h1>
+            <p class="subtitle">教辅一站式答案查询平台 · 高级科技体验</p>
+            <div class="search-box">
+                <input type="text" placeholder="搜索教辅资料...">
+                <i class="fas fa-search"></i>
+            </div>
+            <marquee>假期功能状态：[已更新]！</marquee>
+        </header>
+        
+        <a href="假期作业/假期答案查询.html" style="display:inline-flex;align-items:center;padding:12px 20px;margin:10px;background:rgba(15,20,35,0.7);border:1px solid rgba(79,172,254,0.3);border-radius:10px;color:#e0e0e0;text-decoration:none;transition:all 0.3s ease;backdrop-filter:blur(10px);box-shadow:0 4px 15px rgba(0,0,0,0.2);font-weight:600;"><i class="fas fa-book-open" style="font-size:1.2rem;color:#4facfe;margin-right:12px;"></i>假期答案查询</a>
+
+        <h2 class="section-title">南方新课堂专区</h2>
+        <div class="grid">
+            <!-- 物理参考答案 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <h3>物理参考答案</h3>
+                <p>包含物理学科所有章节的参考答案和详细解析，帮助学生快速核对答案，提升学习效率。</p>
+                <div class="btn-group">
+                    <a href="物理参考答案.pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-eye"></i> 在线预览
+                    </a>
+                    <button class="btn btn-secondary download-btn" data-file="物理参考答案.pdf">
+                        <i class="fas fa-download"></i> 下载文件
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 物理教师用书 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>物理教师用书</h3>
+                <p>专为教师设计的教学参考用书，包含教学重点、难点解析和课堂活动建议。</p>
+                <div class="btn-group">
+                    <a href="物理教师用书.pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-eye"></i> 在线预览
+                    </a>
+                    <button class="btn btn-secondary download-btn" data-file="物理教师用书.pdf">
+                        <i class="fas fa-download"></i> 下载文件
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 数学参考答案 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-square-root-alt"></i>
+                </div>
+                <h3>数学参考答案</h3>
+                <p>数学学科完整参考答案，涵盖所有习题和练习题的详细解答过程，助力数学学习。</p>
+                <div class="btn-group">
+                    <a href="数学参考答案.pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-eye"></i> 在线预览
+                    </a>
+                    <button class="btn btn-secondary download-btn" data-file="数学参考答案.pdf">
+                        <i class="fas fa-download"></i> 下载文件
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 数学教师用书 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3>数学教师用书</h3>
+                <p>数学教学专用参考书，提供教学指导、课堂设计和习题讲解方法。</p>
+                <div class="btn-group">
+                    <a href="数学教师用书.pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-eye"></i> 在线预览
+                    </a>
+                    <button class="btn btn-secondary download-btn" data-file="数学教师用书.pdf">
+                        <i class="fas fa-download"></i> 下载文件
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 历史参考答案 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <h3>历史参考答案</h3>
+                <p>历史学科参考答案集，包含选择题、简答题和论述题的完整答案与解析。</p>
+                <div class="btn-group">
+                    <a href="历史参考答案.pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-eye"></i> 在线预览
+                    </a>
+                    <button class="btn btn-secondary download-btn" data-file="历史参考答案.pdf">
+                        <i class="fas fa-download"></i> 下载文件
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 历史教师用书 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-monument"></i>
+                </div>
+                <h3>历史教师用书</h3>
+                <p>历史教学专用参考材料，包含教学案例、历史资料和课堂活动设计。</p>
+                <div class="btn-group">
+                    <a href="历史教师用书.pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-eye"></i> 在线预览
+                    </a>
+                    <button class="btn btn-secondary download-btn" data-file="历史教师用书.pdf">
+                        <i class="fas fa-download"></i> 下载文件
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 生物参考答案 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                <h3>生物参考答案</h3>
+                <p>生物学科完整参考答案，涵盖实验题、识图题和理论题的详细解答。</p>
+                <div class="btn-group">
+                    <a href="生物参考答案.pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-eye"></i> 在线预览
+                    </a>
+                    <button class="btn btn-secondary download-btn" data-file="生物参考答案.pdf">
+                        <i class="fas fa-download"></i> 下载文件
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 生物教师用书 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <h3>生物教师用书</h3>
+                <p>生物教学专用参考书，提供实验指导、教学设计和知识点解析。</p>
+                <div class="btn-group">
+                    <a href="生物教师用书.pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-eye"></i> 在线预览
+                    </a>
+                    <button class="btn btn-secondary download-btn" data-file="生物教师用书.pdf">
+                        <i class="fas fa-download"></i> 下载文件
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">知训专区</h2>
+        <div class="grid">
+            <!-- 地理参考答案 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-globe-asia"></i>
+                </div>
+                <h3>地理参考答案</h3>
+                <p>地理学科完整参考答案，包含中国疆域、自然环境、自然资源等章节的详细解答。</p>
+                <div class="btn-group">
+                    <a href="地理参考答案.pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-eye"></i> 在线预览
+                    </a>
+                    <button class="btn btn-secondary download-btn" data-file="地理参考答案.pdf">
+                        <i class="fas fa-download"></i> 下载文件
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 英语参考答案 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h3>英语参考答案</h3>
+                <p>英语学科完整参考答案，包含听力、阅读、写作等各类题型的详细解答。</p>
+                <div class="btn-group">
+                    <a href="英语参考答案.pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-eye"></i> 在线预览
+                    </a>
+                    <button class="btn btn-secondary download-btn" data-file="英语参考答案.pdf">
+                        <i class="fas fa-download"></i> 下载文件
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 语文参考答案 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>语文参考答案</h3>
+                <p>语文学科完整参考答案，包含阅读理解、文言文、作文等各类题型的详细解答。</p>
+                <div class="btn-group">
+                    <a href="语文参考答案.pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-eye"></i> 在线预览
+                    </a>
+                    <button class="btn btn-secondary download-btn" data-file="语文参考答案.pdf">
+                        <i class="fas fa-download"></i> 下载文件
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 道法参考答案 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3>道法参考答案</h3>
+                <p>道德与法治学科完整参考答案，包含选择题、简答题和案例分析题的详细解答。</p>
+                <div class="btn-group">
+                    <a href="道法参考答案.pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-eye"></i> 在线预览
+                    </a>
+                    <button class="btn btn-secondary download-btn" data-file="道法参考答案.pdf">
+                        <i class="fas fa-download"></i> 下载文件
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="footer-left">
+                <p>© 2025 老六科技终端 - 教辅一站式答案查询平台 | 版本号 9.1.1 | 归星皓版权所有</p>
+            </div>
+            <div class="footer-right">
+                <p>未经允许禁止下载文件</p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- 下载通知 -->
+    <div class="download-notification" id="download-notification">
+        <div class="icon">
+            <i class="fas fa-spinner fa-spin"></i>
+        </div>
+        <div class="content">
+            <div class="title" id="download-title">开始下载</div>
+            <div class="message" id="download-message">正在准备下载文件...</div>
+            <div class="progress">
+                <div class="progress-bar" id="download-progress"></div>
+            </div>
+        </div>
+        <button class="close" id="close-notification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <!-- 密码输入模态框 -->
+    <div class="modal" id="password-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">下载验证</div>
+                <button class="modal-close" id="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="password" class="password-input" id="password-input" placeholder="请输入下载密码">
+                <div class="password-hint">密码提示：llkj（不区分大小写）</div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal btn-modal-cancel" id="password-cancel">取消</button>
+                <button class="btn-modal btn-modal-confirm" id="password-confirm">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 创建动态粒子背景
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // 随机位置和动画延迟
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // 显示下载通知
+        function showDownloadNotification(status, filename) {
+            const notification = document.getElementById('download-notification');
+            const title = document.getElementById('download-title');
+            const message = document.getElementById('download-message');
+            const icon = notification.querySelector('.icon i');
+            const progressBar = document.getElementById('download-progress');
+            
+            // 重置进度条
+            progressBar.style.width = '0%';
+            
+            if (status === 'starting') {
+                title.textContent = '开始下载';
+                message.textContent = `正在下载 ${filename}...`;
+                notification.className = 'download-notification starting show';
+                icon.className = 'fas fa-spinner fa-spin';
+                
+                // 模拟下载进度
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    progress += 5;
+                    progressBar.style.width = progress + '%';
+                    
+                    if (progress >= 100) {
+                        clearInterval(progressInterval);
+                    }
+                }, 100);
+                
+            } else if (status === 'success') {
+                title.textContent = '下载成功';
+                message.textContent = `${filename} 已成功下载到您的设备`;
+                notification.className = 'download-notification success show';
+                icon.className = 'fas fa-check-circle';
+                progressBar.style.width = '100%';
+                
+                // 5秒后自动隐藏
+                setTimeout(() => {
+                    hideDownloadNotification();
+                }, 5000);
+            } else {
+                title.textContent = '下载失败';
+                message.textContent = `无法下载 ${filename}`;
+                notification.className = 'download-notification error show';
+                icon.className = 'fas fa-exclamation-circle';
+                
+                // 3秒后自动隐藏
+                setTimeout(() => {
+                    hideDownloadNotification();
+                }, 3000);
+            }
+        }
+        
+        // 隐藏下载通知
+        function hideDownloadNotification() {
+            const notification = document.getElementById('download-notification');
+            notification.classList.remove('show');
+        }
+        
+        // 真正的下载文件函数
+        function downloadFile(filename) {
+            // 显示开始下载通知
+            showDownloadNotification('starting', filename);
+            
+            // 创建隐藏的iframe来触发下载
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = filename;
+            document.body.appendChild(iframe);
+            
+            // 设置超时检查下载是否成功
+            const downloadTimeout = setTimeout(() => {
+                // 假设下载成功（因为文件存在且预览正常）
+                showDownloadNotification('success', filename);
+                document.body.removeChild(iframe);
+            }, 2000);
+            
+            // 监听iframe加载完成
+            iframe.onload = function() {
+                clearTimeout(downloadTimeout);
+                // 如果iframe加载完成，说明文件存在，触发下载
+                const link = document.createElement('a');
+                link.href = filename;
+                link.download = filename;
+                link.click();
+                
+                // 显示下载成功通知
+                showDownloadNotification('success', filename);
+                document.body.removeChild(iframe);
+            };
+            
+            iframe.onerror = function() {
+                clearTimeout(downloadTimeout);
+                showDownloadNotification('error', filename);
+                document.body.removeChild(iframe);
+            };
+        }
+        
+        // 显示密码模态框
+        function showPasswordModal(filename) {
+            const modal = document.getElementById('password-modal');
+            const passwordInput = document.getElementById('password-input');
+            
+            // 重置输入框
+            passwordInput.value = '';
+            passwordInput.focus();
+            
+            // 存储当前要下载的文件名
+            modal.dataset.filename = filename;
+            
+            // 显示模态框
+            modal.classList.add('show');
+        }
+        
+        // 隐藏密码模态框
+        function hidePasswordModal() {
+            const modal = document.getElementById('password-modal');
+            modal.classList.remove('show');
+        }
+        
+        // 验证密码
+        function validatePassword(password) {
+            // 密码是llkj，不区分大小写
+            return password.toLowerCase() === 'llkj';
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 创建背景粒子
+            createParticles();
+            
+            // 添加交互效果
+            const cards = document.querySelectorAll('.card');
+            const buttons = document.querySelectorAll('.btn');
+            const downloadButtons = document.querySelectorAll('.download-btn');
+            const closeNotificationBtn = document.getElementById('close-notification');
+            const passwordModal = document.getElementById('password-modal');
+            const passwordInput = document.getElementById('password-input');
+            const passwordConfirm = document.getElementById('password-confirm');
+            const passwordCancel = document.getElementById('password-cancel');
+            const modalClose = document.getElementById('modal-close');
+            
+            // 卡片悬停效果
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-12px) scale(1.03)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // 按钮点击效果
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+            
+            // 下载按钮事件
+            downloadButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filename = this.getAttribute('data-file');
+                    showPasswordModal(filename);
+                });
+            });
+            
+            // 关闭通知按钮
+            closeNotificationBtn.addEventListener('click', hideDownloadNotification);
+            
+            // 密码模态框事件
+            passwordConfirm.addEventListener('click', function() {
+                const password = passwordInput.value;
+                const filename = passwordModal.dataset.filename;
+                
+                if (validatePassword(password)) {
+                    hidePasswordModal();
+                    downloadFile(filename);
+                } else {
+                    passwordInput.style.borderColor = '#f44336';
+                    passwordInput.style.boxShadow = '0 0 10px rgba(244, 67, 54, 0.3)';
+                    
+                    // 显示密码提示
+                    const hint = document.querySelector('.password-hint');
+                    hint.style.display = 'block';
+                    
+                    // 2秒后重置样式
+                    setTimeout(() => {
+                        passwordInput.style.borderColor = '';
+                        passwordInput.style.boxShadow = '';
+                        hint.style.display = 'none';
+                    }, 2000);
+                }
+            });
+            
+            // 取消按钮
+            passwordCancel.addEventListener('click', hidePasswordModal);
+            modalClose.addEventListener('click', hidePasswordModal);
+            
+            // 点击模态框外部关闭
+            passwordModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    hidePasswordModal();
+                }
+            });
+            
+            // 按Enter键确认密码
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    passwordConfirm.click();
+                }
+            });
+            
+            // 搜索框聚焦效果
+            const searchInput = document.querySelector('.search-box input');
+            searchInput.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.05)';
+            });
+            
+            searchInput.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
